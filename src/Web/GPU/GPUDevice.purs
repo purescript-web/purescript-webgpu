@@ -1,6 +1,7 @@
 -- @inline export features arity=2
 -- @inline export limits arity=1
 -- @inline export queue arity=1
+-- @inline export lost arity=1
 -- @inline export destroy arity=1
 -- @inline export createBuffer arity=2
 -- @inline export createTexture arity=2
@@ -20,6 +21,7 @@
 -- @inline export toEventTarget arity=1
 module Web.GPU.GPUDevice
   ( GPUDevice
+  , GPUDeviceLostInfo
   , createBindGroup
   , createBindGroupLayout
   , createBuffer
@@ -38,6 +40,7 @@ module Web.GPU.GPUDevice
   , features
   , importExternalTexture
   , limits
+  , lost
   , queue
   , toEventTarget
   ) where
@@ -104,6 +107,17 @@ foreign import queueImpl :: EffectFn1 GPUDevice GPUQueue
 
 queue :: GPUDevice -> Effect GPUQueue
 queue a = runEffectFn1 queueImpl a
+
+type GPUDeviceLostInfo =
+  { reason :: String
+  , message :: String
+  }
+
+foreign import lostImpl :: EffectFn1 GPUDevice (Promise GPUDeviceLostInfo)
+
+-- | Resolves when the device is lost, including after an explicit `destroy`.
+lost :: GPUDevice -> Effect (Promise GPUDeviceLostInfo)
+lost a = runEffectFn1 lostImpl a
 
 -- destroy
 

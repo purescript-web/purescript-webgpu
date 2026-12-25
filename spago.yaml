@@ -24,4 +24,4 @@ package:
       githubRepo: purescript-webgpu
 workspace:
   packageSet:
-    registry: 81.4.0
+    registry: 88.0.0

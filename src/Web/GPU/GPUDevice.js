@@ -8,7 +8,9 @@ export const featuresImpl = (insert, empty, adapter) => {
 };
 export const limitsImpl = adapter => adapter.limits;
 export const queueImpl = device => device.queue;
-export const lostImpl = device => device.lost.then(({ reason, message }) => ({ reason, message }));
+export const lostImpl = device => device.lost;
+export const lossReasonImpl = info => info.reason;
+export const lossMessage = info => info.message;
 export const destroyImpl = device => device.destroy();
 export const createBufferImpl = (device, descriptor) => device.createBuffer(descriptor);
 export const createTextureImpl = (device, descriptor) => device.createTexture(descriptor);

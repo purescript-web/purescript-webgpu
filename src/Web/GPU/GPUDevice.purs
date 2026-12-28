@@ -22,6 +22,7 @@
 module Web.GPU.GPUDevice
   ( GPUDevice
   , GPUDeviceLostInfo
+  , GPUDeviceLostReason(..)
   , createBindGroup
   , createBindGroupLayout
   , createBuffer
@@ -40,6 +41,8 @@ module Web.GPU.GPUDevice
   , features
   , importExternalTexture
   , limits
+  , lossMessage
+  , lossReason
   , lost
   , queue
   , toEventTarget
@@ -108,14 +111,35 @@ foreign import queueImpl :: EffectFn1 GPUDevice GPUQueue
 queue :: GPUDevice -> Effect GPUQueue
 queue a = runEffectFn1 queueImpl a
 
-type GPUDeviceLostInfo =
-  { reason :: String
-  , message :: String
-  }
+-- | The reason reported by WebGPU when a device is lost.
+data GPUDeviceLostReason = Destroyed | Unknown
+
+derive instance Eq GPUDeviceLostReason
+derive instance Ord GPUDeviceLostReason
+
+instance Show GPUDeviceLostReason where
+  show Destroyed = "Destroyed"
+  show Unknown = "Unknown"
+
+-- | Native information supplied when the device was lost.
+data GPUDeviceLostInfo
+
+foreign import lossReasonImpl :: GPUDeviceLostInfo -> String
+
+-- | Only an explicit `destroy` reports `Destroyed`. Treat any other reason
+-- | as `Unknown`, including values added by future browsers.
+lossReason :: GPUDeviceLostInfo -> GPUDeviceLostReason
+lossReason info = case lossReasonImpl info of
+  "destroyed" -> Destroyed
+  _ -> Unknown
+
+-- | The browser's diagnostic message. Use `lossReason` for program logic.
+foreign import lossMessage :: GPUDeviceLostInfo -> String
 
 foreign import lostImpl :: EffectFn1 GPUDevice (Promise GPUDeviceLostInfo)
 
--- | Resolves when the device is lost, including after an explicit `destroy`.
+-- | Returns the device's original promise. It may already be resolved if
+-- | the device was lost before it was returned by `requestDevice`.
 lost :: GPUDevice -> Effect (Promise GPUDeviceLostInfo)
 lost a = runEffectFn1 lostImpl a
 

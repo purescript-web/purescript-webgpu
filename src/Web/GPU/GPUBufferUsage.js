@@ -7,4 +7,6 @@ export const vertex = globalThis.GPUBufferUsage ? globalThis.GPUBufferUsage.VERT
 export const uniform = globalThis.GPUBufferUsage ? globalThis.GPUBufferUsage.UNIFORM : 0x0000;
 export const storage = globalThis.GPUBufferUsage ? globalThis.GPUBufferUsage.STORAGE : 0x0000;
 export const indirect = globalThis.GPUBufferUsage ? globalThis.GPUBufferUsage.INDIRECT : 0x0000;
-export const queryResolve = globalThis.GPUBufferUsage ? globalThis.GPUBufferUsage.QUERY_RESOLVE : 0x0000;
+export const queryResolve = globalThis.GPUBufferUsage
+  ? globalThis.GPUBufferUsage.QUERY_RESOLVE
+  : 0x0000;

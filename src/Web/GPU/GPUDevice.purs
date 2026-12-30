@@ -1,6 +1,7 @@
 -- @inline export features arity=2
 -- @inline export limits arity=1
 -- @inline export queue arity=1
+-- @inline export lost arity=1
 -- @inline export destroy arity=1
 -- @inline export createBuffer arity=2
 -- @inline export createTexture arity=2
@@ -20,6 +21,8 @@
 -- @inline export toEventTarget arity=1
 module Web.GPU.GPUDevice
   ( GPUDevice
+  , GPUDeviceLostInfo
+  , GPUDeviceLostReason(..)
   , createBindGroup
   , createBindGroupLayout
   , createBuffer
@@ -38,6 +41,9 @@ module Web.GPU.GPUDevice
   , features
   , importExternalTexture
   , limits
+  , lossMessage
+  , lossReason
+  , lost
   , queue
   , toEventTarget
   ) where
@@ -104,6 +110,38 @@ foreign import queueImpl :: EffectFn1 GPUDevice GPUQueue
 
 queue :: GPUDevice -> Effect GPUQueue
 queue a = runEffectFn1 queueImpl a
+
+-- | The reason reported by WebGPU when a device is lost.
+data GPUDeviceLostReason = Destroyed | Unknown
+
+derive instance Eq GPUDeviceLostReason
+derive instance Ord GPUDeviceLostReason
+
+instance Show GPUDeviceLostReason where
+  show Destroyed = "Destroyed"
+  show Unknown = "Unknown"
+
+-- | Native information supplied when the device was lost.
+data GPUDeviceLostInfo
+
+foreign import lossReasonImpl :: GPUDeviceLostInfo -> String
+
+-- | Only an explicit `destroy` reports `Destroyed`. Treat any other reason
+-- | as `Unknown`, including values added by future browsers.
+lossReason :: GPUDeviceLostInfo -> GPUDeviceLostReason
+lossReason info = case lossReasonImpl info of
+  "destroyed" -> Destroyed
+  _ -> Unknown
+
+-- | The browser's diagnostic message. Use `lossReason` for program logic.
+foreign import lossMessage :: GPUDeviceLostInfo -> String
+
+foreign import lostImpl :: EffectFn1 GPUDevice (Promise GPUDeviceLostInfo)
+
+-- | Returns the device's original promise. It may already be resolved if
+-- | the device was lost before it was returned by `requestDevice`.
+lost :: GPUDevice -> Effect (Promise GPUDeviceLostInfo)
+lost a = runEffectFn1 lostImpl a
 
 -- destroy
 

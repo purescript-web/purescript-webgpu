@@ -1,11 +1,11 @@
-export const copySrc = window.GPUTextureUsage ? window.GPUTextureUsage.COPY_SRC : 0x0000;
-export const copyDst = window.GPUTextureUsage ? window.GPUTextureUsage.COPY_DST : 0x0000;
-export const textureBinding = window.GPUTextureUsage
-  ? window.GPUTextureUsage.TEXTURE_BINDING
+export const copySrc = globalThis.GPUTextureUsage ? globalThis.GPUTextureUsage.COPY_SRC : 0x0000;
+export const copyDst = globalThis.GPUTextureUsage ? globalThis.GPUTextureUsage.COPY_DST : 0x0000;
+export const textureBinding = globalThis.GPUTextureUsage
+  ? globalThis.GPUTextureUsage.TEXTURE_BINDING
   : 0x0000;
-export const storageBinding = window.GPUTextureUsage
-  ? window.GPUTextureUsage.STORAGE_BINDING
+export const storageBinding = globalThis.GPUTextureUsage
+  ? globalThis.GPUTextureUsage.STORAGE_BINDING
   : 0x0000;
-export const renderAttachment = window.GPUTextureUsage
-  ? window.GPUTextureUsage.RENDER_ATTACHMENT
+export const renderAttachment = globalThis.GPUTextureUsage
+  ? globalThis.GPUTextureUsage.RENDER_ATTACHMENT
   : 0x0000;

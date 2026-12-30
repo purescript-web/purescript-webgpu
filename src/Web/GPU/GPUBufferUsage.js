@@ -1,10 +1,12 @@
-export const mapRead = window.GPUBufferUsage ? window.GPUBufferUsage.MAP_READ : 0x0000;
-export const mapWrite = window.GPUBufferUsage ? window.GPUBufferUsage.MAP_WRITE : 0x0000;
-export const copySrc = window.GPUBufferUsage ? window.GPUBufferUsage.COPY_SRC : 0x0000;
-export const copyDst = window.GPUBufferUsage ? window.GPUBufferUsage.COPY_DST : 0x0000;
-export const index = window.GPUBufferUsage ? window.GPUBufferUsage.INDEX : 0x0000;
-export const vertex = window.GPUBufferUsage ? window.GPUBufferUsage.VERTEX : 0x0000;
-export const uniform = window.GPUBufferUsage ? window.GPUBufferUsage.UNIFORM : 0x0000;
-export const storage = window.GPUBufferUsage ? window.GPUBufferUsage.STORAGE : 0x0000;
-export const indirect = window.GPUBufferUsage ? window.GPUBufferUsage.INDIRECT : 0x0000;
-export const queryResolve = window.GPUBufferUsage ? window.GPUBufferUsage.QUERY_RESOLVE : 0x0000;
+export const mapRead = globalThis.GPUBufferUsage ? globalThis.GPUBufferUsage.MAP_READ : 0x0000;
+export const mapWrite = globalThis.GPUBufferUsage ? globalThis.GPUBufferUsage.MAP_WRITE : 0x0000;
+export const copySrc = globalThis.GPUBufferUsage ? globalThis.GPUBufferUsage.COPY_SRC : 0x0000;
+export const copyDst = globalThis.GPUBufferUsage ? globalThis.GPUBufferUsage.COPY_DST : 0x0000;
+export const index = globalThis.GPUBufferUsage ? globalThis.GPUBufferUsage.INDEX : 0x0000;
+export const vertex = globalThis.GPUBufferUsage ? globalThis.GPUBufferUsage.VERTEX : 0x0000;
+export const uniform = globalThis.GPUBufferUsage ? globalThis.GPUBufferUsage.UNIFORM : 0x0000;
+export const storage = globalThis.GPUBufferUsage ? globalThis.GPUBufferUsage.STORAGE : 0x0000;
+export const indirect = globalThis.GPUBufferUsage ? globalThis.GPUBufferUsage.INDIRECT : 0x0000;
+export const queryResolve = globalThis.GPUBufferUsage
+  ? globalThis.GPUBufferUsage.QUERY_RESOLVE
+  : 0x0000;
